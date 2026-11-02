@@ -1,0 +1,635 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | DreamyRead</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #fff9f5;
+            color: #3d151b;
+        }
+
+        .navbar {
+            background: #3b0710;
+            padding: 20px 8%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 18px;
+            box-shadow: 0 4px 18px #30050b20;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 31px;
+            font-weight: 800;
+            color: #fff1e6;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: #fff1e6;
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #e9a9a9;
+        }
+
+        .hero {
+            min-height: 340px;
+            background: linear-gradient(135deg,#5e0312 , #31050c);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 60px 20px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+          
+            position: absolute;
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(100px, 20vw, 240px);
+            font-weight: 800;
+            color: #ffffff08;
+            right: -15px;
+            bottom: -35px;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero .eyebrow {
+            color: #f0c1b9;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            font-size: 12px;
+            margin-bottom: 15px;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(40px, 5vw, 60px);
+            margin-bottom: 18px;
+        }
+
+        .hero h1 span {
+            color: #e9a9a9;
+        }
+
+        .hero p {
+            font-size: 15px;
+            color: #f5dfd8;
+            line-height: 1.9;
+        }
+
+        .about {
+            padding: 85px 8%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 65px;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 450px;
+            object-fit: cover;
+            display: block;
+            border-radius: 12px;
+            border: 7px solid white;
+            box-shadow: 12px 12px 0 #7b172b;
+        }
+
+        .about-content .label {
+            color: #9b273b;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 15px;
+        }
+
+        .about-content h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(30px, 3vw, 43px);
+            color: #4b0710;
+            line-height: 1.3;
+            margin-bottom: 22px;
+        }
+
+        .about-content p {
+            color: #75565a;
+            line-height: 1.95;
+            font-size: 14px;
+            margin-bottom: 16px;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 12px;
+            background: #790f25;
+            color: white;
+            text-decoration: none;
+            padding: 14px 26px;
+            border-radius: 5px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .btn i {
+            margin-left: 8px;
+        }
+
+        .btn:hover {
+            background: #3b0710;
+            transform: translateY(-3px);
+        }
+
+        .highlights {
+            background: #4b0710;
+            padding: 32px 8%;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            text-align: center;
+            color: white;
+        }
+
+        .highlight h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 23px;
+            margin-bottom: 7px;
+        }
+
+        .highlight p {
+            font-size: 13px;
+            color: #e9c8c5;
+        }
+
+        .features {
+            padding: 85px 8%;
+            background: #f5e9e2;
+            text-align: center;
+        }
+
+        .section-label {
+            color: #9b273b;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(30px, 4vw, 42px);
+            color: #4b0710;
+            margin-bottom: 14px;
+        }
+
+        .section-subtitle {
+            color: #795b5b;
+            margin: 0 auto 45px;
+            font-size: 14px;
+            line-height: 1.8;
+            max-width: 620px;
+        }
+
+        .feature-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .feature-card {
+            background: #fffdfb;
+            padding: 38px 25px;
+            border-radius: 10px;
+            border: 1px solid #ead3cb;
+            border-top: 4px solid #790f25;
+            box-shadow: 0 8px 25px #4b07100b;
+            transition: 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px #4b07101c;
+        }
+
+        .feature-card i {
+            width: 70px;
+            height: 70px;
+            line-height: 70px;
+            border-radius: 50%;
+            background: #f5e4df;
+            color: #790f25;
+            font-size: 28px;
+            margin-bottom: 22px;
+        }
+
+        .feature-card h3 {
+            font-family: 'Playfair Display', serif;
+            color: #4b0710;
+            font-size: 21px;
+            margin-bottom: 13px;
+        }
+
+        .feature-card p {
+            color: #795b5b;
+            font-size: 13px;
+            line-height: 1.9;
+        }
+
+        .mission {
+            padding: 80px 8%;
+            text-align: center;
+            background: #fff9f5;
+        }
+
+        .mission-icon {
+            font-size: 38px;
+            color: #8d172b;
+            margin-bottom: 20px;
+        }
+
+        .mission p {
+            max-width: 760px;
+            margin: 20px auto 25px;
+            color: #75565a;
+            line-height: 2;
+            font-size: 14px;
+        }
+
+        footer {
+            background: #30050b;
+            color: #fff1e6;
+            text-align: center;
+            padding: 38px 8% 20px;
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 27px;
+            margin-bottom: 10px;
+        }
+
+        footer .footer-description {
+            font-size: 13px;
+            color: #dfc1b7;
+            margin-bottom: 20px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+
+        .footer-links a {
+            color: #f9e9df;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .footer-links a:hover {
+            color: #e9a9a9;
+        }
+
+        footer .social {
+            margin: 20px 0;
+        }
+
+        footer .social a {
+            display: inline-block;
+            color: white;
+            margin: 0 8px;
+            width: 38px;
+            height: 38px;
+            line-height: 38px;
+            background: #54101d;
+            border-radius: 50%;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        footer .social a:hover {
+            background: #8d172b;
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            border-top: 1px solid #63303a;
+            padding-top: 18px;
+            margin-top: 22px;
+            color: #dfc1b7;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        @media (max-width: 900px) {
+            .about {
+                gap: 35px;
+            }
+
+            .about-image img {
+                height: 370px;
+            }
+
+            .feature-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 650px) {
+            .navbar {
+                justify-content: center;
+                padding: 20px 5%;
+            }
+
+            .logo {
+                font-size: 27px;
+            }
+
+            .nav-links {
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .nav-links a {
+                font-size: 13px;
+            }
+
+            .hero {
+                min-height: 280px;
+                padding: 50px 6%;
+            }
+
+            .about {
+                grid-template-columns: 1fr;
+                padding: 55px 6%;
+                gap: 35px;
+            }
+
+            .about-image img {
+                height: 300px;
+                box-shadow: 8px 8px 0 #7b172b;
+            }
+
+            .highlights {
+                grid-template-columns: 1fr;
+                gap: 28px;
+                padding: 35px 6%;
+            }
+
+            .features {
+                padding: 60px 6%;
+            }
+
+            .feature-container {
+                grid-template-columns: 1fr;
+            }
+
+            .mission {
+                padding: 60px 6%;
+            }
+
+            footer {
+                padding: 35px 6% 20px;
+            }
+
+            .footer-links {
+                gap: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <a href="/" class="logo">📚 DreamyRead</a>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/about">About</a>
+            <a href="/books">Books</a>
+            <a href="/categories">Category</a>
+            <a href="/contact">Contact</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <p class="eyebrow">The Story Behind Our Store</p>
+            <h1>About <span>DreamyRead</span></h1>
+            <p>Discover the place where every book opens a new world.</p>
+        </div>
+    </section>
+
+    <section class="about">
+
+        <div class="about-image">
+            <img
+                src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1000&q=85"
+                alt="Bookshelves inside a beautiful bookstore">
+        </div>
+
+        <div class="about-content">
+            <div class="label">Who We Are</div>
+
+            <h2>A Little World Made for Book Lovers</h2>
+
+            <p>
+                Welcome to DreamyRead, a place where stories come alive
+                and imagination has no limits. We believe every book has
+                the power to inspire, educate and transform lives.
+            </p>
+
+            <p>
+                Our bookstore brings together a wonderful collection
+                of fiction, novels, educational books, biographies and
+                many more genres for readers of all ages.
+            </p>
+
+            <p>
+                Whether you are a passionate reader or just beginning
+                your reading journey, we are here to help you discover
+                your next favourite book.
+            </p>
+
+            <a href="/books" class="btn">
+                Explore Books <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+
+    </section>
+
+    <section class="highlights">
+
+        <div class="highlight">
+            <h3> Our Collection</h3>
+            <p>Stories and knowledge for every reader.</p>
+        </div>
+
+        <div class="highlight">
+            <h3> Our Passion</h3>
+            <p>Making reading a memorable experience.</p>
+        </div>
+
+        <div class="highlight">
+            <h3> Our Promise</h3>
+            <p>Helping you find your next great read.</p>
+        </div>
+
+    </section>
+
+  
+    <section class="features">
+
+        <p class="section-label">The DreamyRead Difference</p>
+
+        <h2 class="section-title">Why Choose Us?</h2>
+
+        <p class="section-subtitle">
+            We want every reader to feel at home while discovering
+            new ideas, new adventures and new favourite books.
+        </p>
+
+        <div class="feature-container">
+
+            <div class="feature-card">
+                <i class="fas fa-book-open"></i>
+                <h3>Wide Collection</h3>
+                <p>
+                    Explore books across different genres, interests
+                    and reading levels in one convenient place.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <i class="fas fa-tags"></i>
+                <h3>Affordable Prices</h3>
+                <p>
+                    Discover your favourite reads with options
+                    designed for different budgets.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <i class="fas fa-heart"></i>
+                <h3>Love for Reading</h3>
+                <p>
+                    We aim to make reading enjoyable and encourage
+                    everyone to discover wonderful stories.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="mission">
+
+        <div class="mission-icon">
+            <i class="fas fa-book-reader"></i>
+        </div>
+
+        <h2 class="section-title">Our Mission</h2>
+
+        <p>
+            Our mission is to bring readers and books closer together.
+            We want to create a welcoming space where knowledge grows,
+            imagination flourishes and every reader finds a story
+            worth remembering. At DreamyRead, every page is an
+            opportunity to discover something new.
+        </p>
+
+        <a href="/contact" class="btn">
+            Get In Touch <i class="fas fa-arrow-right"></i>
+        </a>
+
+    </section>
+
+    <footer>
+
+        <div class="footer-logo">📚 DreamyRead</div>
+
+        <p class="footer-description">
+            A little world of books, imagination and discovery.
+        </p>
+
+        <div class="footer-links">
+            <a href="/">Home</a>
+            <a href="/about">About</a>
+            <a href="/books">Books</a>
+            <a href="/categories">Category</a>
+            <a href="/contact">Contact</a>
+        </div>
+
+        <div class="social">
+            <a href="#" aria-label="Facebook">
+                <i class="fab fa-facebook-f"></i>
+            </a>
+            <a href="#" aria-label="Instagram">
+                <i class="fab fa-instagram"></i>
+            </a>
+            <a href="#" aria-label="Twitter">
+                <i class="fab fa-twitter"></i>
+            </a>
+        </div>
+
+        <div class="copyright">
+            <p>
+                &copy; <%= new Date().getFullYear() %>
+                DreamyRead. All Rights Reserved.
+            </p>
+            <p>Made with <i class="fas fa-heart"></i> for book lovers.</p>
+        </div>
+
+    </footer>
+
+</body>
+</html>

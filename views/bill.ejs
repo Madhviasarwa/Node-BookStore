@@ -1,0 +1,568 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invoice | DreamyRead</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --dark-red: #650d16;
+            --deep-red: #3d080e;
+            --red: #8f1d2c;
+            --cream: #fff8ed;
+            --light-cream: #f8eee2;
+            --white: #ffffff;
+            --text: #302326;
+            --muted: #78696b;
+            --border: #eadbd4;
+        }
+
+        body {
+            margin: 0;
+            padding: 40px 18px;
+            background: var(--cream);
+            color: var(--text);
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .invoice {
+            max-width: 1000px;
+            margin: auto;
+            padding: 45px;
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            box-shadow: 0 15px 45px #650d1610;
+        }
+
+        /* Invoice header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 25px;
+            flex-wrap: wrap;
+            padding-bottom: 28px;
+            border-bottom: 3px solid var(--dark-red);
+        }
+
+        .brand h1 {
+            margin: 0;
+            color: var(--dark-red);
+            font-family: 'Playfair Display', serif;
+            font-size: 40px;
+            letter-spacing: -1px;
+        }
+
+        .brand p {
+            margin-top: 8px;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .brand-mark {
+            color: var(--red);
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .invoice-info {
+            min-width: 220px;
+            padding: 18px 22px;
+            background: var(--deep-red);
+            color: var(--white);
+            border-radius: 12px;
+        }
+
+        .invoice-info h2 {
+            margin-bottom: 12px;
+      
+            font-size: 27px;
+            letter-spacing: 2px;
+        }
+
+        .invoice-info p {
+            margin-top: 7px;
+            font-size: 13px;
+            overflow-wrap: anywhere;
+        }
+
+        /* Sections */
+        .section {
+            margin-top: 32px;
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .section-number {
+            display: flex;
+            width: 34px;
+            height: 34px;
+            flex-shrink: 0;
+            align-items: center;
+            justify-content: center;
+            background: var(--dark-red);
+            color: var(--white);
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .section h3 {
+            color: var(--deep-red);
+         
+            font-size: 23px;
+        }
+
+        /* Customer detail cards */
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .detail {
+            padding: 17px;
+            background: var(--light-cream);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            overflow-wrap: anywhere;
+        }
+
+        .detail strong {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--red);
+            font-size: 11px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .detail span {
+            color: var(--text);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .full {
+            grid-column: 1 / -1;
+        }
+
+        /* Order table */
+        .table-wrap {
+            width: 100%;
+            overflow-x: auto;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 0;
+        }
+
+        thead {
+            background: var(--dark-red);
+            color: var(--white);
+        }
+
+        th {
+            padding: 16px 13px;
+            text-align: left;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 17px 13px;
+            border-bottom: 1px solid var(--border);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        tbody tr:nth-child(even) {
+            background: #fffaf5;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .right {
+            text-align: right;
+            white-space: nowrap;
+        }
+
+        /* Total */
+        .total-box {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 22px;
+        }
+
+        .total-inner {
+            width: 100%;
+            max-width: 330px;
+            padding: 22px;
+            background: var(--light-cream);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+        }
+
+        .total-label {
+            color: var(--muted);
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .total {
+            margin-top: 8px;
+            color: var(--dark-red);
+          
+            font-size: 32px;
+            font-weight: 700;
+            overflow-wrap: anywhere;
+        }
+
+        .total-note {
+            margin-top: 8px;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        /* Thank-you message */
+        .thank-you {
+            margin-top: 35px;
+            padding: 25px 15px;
+            background: var(--deep-red);
+            color: var(--white);
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .thank-you h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 23px;
+            margin-bottom: 8px;
+        }
+
+        .thank-you p {
+            color: #f5ded9;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        /* Action buttons */
+        .actions {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: 27px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 22px;
+            background: var(--dark-red);
+            color: var(--white);
+            border: 1px solid var(--dark-red);
+            border-radius: 8px;
+            text-decoration: none;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn:hover {
+            background: var(--deep-red);
+            border-color: var(--deep-red);
+            transform: translateY(-1px);
+        }
+
+        .btn-outline {
+            background: var(--white);
+            color: var(--dark-red);
+        }
+
+        .btn-outline:hover {
+            background: var(--light-cream);
+            color: var(--deep-red);
+        }
+
+        .footer-note {
+            margin-top: 25px;
+            color: var(--muted);
+            text-align: center;
+            font-size: 12px;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 15px 10px;
+            }
+
+            .invoice {
+                padding: 23px 16px;
+                border-radius: 12px;
+            }
+
+            .brand h1 {
+                font-size: 32px;
+            }
+
+            .invoice-info {
+                width: 100%;
+            }
+
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .full {
+                grid-column: auto;
+            }
+
+            .section h3 {
+                font-size: 20px;
+            }
+
+            th, td {
+                padding: 12px 9px;
+                font-size: 12px;
+            }
+
+            .total-inner {
+                max-width: none;
+            }
+
+            .total {
+                font-size: 28px;
+            }
+
+            .actions {
+                flex-direction: column;
+            }
+
+            .actions .btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+
+        @media print {
+            @page {
+                size: auto;
+                margin: 12mm;
+            }
+
+            body {
+                background: white;
+                padding: 0;
+                print-color-adjust: exact;
+                -webkit-print-color-adjust: exact;
+            }
+
+            .invoice {
+                max-width: none;
+                padding: 10px;
+                border: none;
+                border-radius: 0;
+                box-shadow: none;
+            }
+
+            .actions {
+                display: none !important;
+            }
+
+            .invoice-info,
+            thead,
+            .section-number,
+            .thank-you {
+                print-color-adjust: exact;
+                -webkit-print-color-adjust: exact;
+            }
+
+            .detail {
+                break-inside: avoid;
+            }
+
+            tr {
+                break-inside: avoid;
+            }
+
+            .table-wrap {
+                overflow: visible;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<div class="invoice">
+
+    <!-- Invoice Header -->
+    <header class="header">
+        <div class="brand">
+            <p class="brand-mark">Your Reading Destination</p>
+            <h1>📚 DreamyRead</h1>
+            <p>Books for every curious mind</p>
+        </div>
+
+        <div class="invoice-info">
+            <h2>INVOICE</h2>
+            <p>Order ID: <%= orderId %></p>
+            <p>Date: <%= date %></p>
+        </div>
+    </header>
+
+    <!-- Customer Details -->
+    <section class="section">
+        <div class="section-heading">
+            <span class="section-number">01</span>
+            <h3>Customer Details</h3>
+        </div>
+
+        <div class="details-grid">
+            <div class="detail">
+                <strong>Full Name</strong>
+                <span><%= customer.fullName %></span>
+            </div>
+
+            <div class="detail">
+                <strong>Mobile Number</strong>
+                <span><%= customer.phone %></span>
+            </div>
+
+            <div class="detail">
+                <strong>Email Address</strong>
+                <span><%= customer.email || 'Not provided' %></span>
+            </div>
+
+            <div class="detail">
+                <strong>Payment Method</strong>
+                <span>
+                    <%= paymentMethod === 'COD'
+                        ? 'Cash on Delivery'
+                        : 'Online Payment (selected)' %>
+                </span>
+            </div>
+
+            <div class="detail full">
+                <strong>Delivery Address</strong>
+                <span>
+                    <%= customer.address %>,
+                    <%= customer.city %>,
+                    <%= customer.state %> -
+                    <%= customer.pincode %>
+                </span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Order Details -->
+    <section class="section">
+        <div class="section-heading">
+            <span class="section-number">02</span>
+            <h3>Order Details</h3>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Book Title</th>
+                        <th class="right">Price</th>
+                        <th class="right">Quantity</th>
+                        <th class="right">Amount</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <% cart.forEach(book => { %>
+                        <tr>
+                            <td>
+                                <%= book.title || book.name || 'Book' %>
+                            </td>
+
+                            <td class="right">
+                                ₹<%= Number(book.price || 0).toFixed(2) %>
+                            </td>
+
+                            <td class="right">
+                                <%= Number(book.quantity || 1) %>
+                            </td>
+
+                            <td class="right">
+                                ₹<%= (
+                                    Number(book.price || 0) *
+                                    Number(book.quantity || 1)
+                                ).toFixed(2) %>
+                            </td>
+                        </tr>
+                    <% }); %>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="total-box">
+          
+                <p class="total-note">
+                    Thank you for choosing DreamyRead.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Thank You -->
+    <div class="thank-you">
+        <h3>Thank You for Your Order!</h3>
+        <p>
+            Thank you for shopping with DreamyRead.<br>
+            May every book bring you a new adventure.
+        </p>
+    </div>
+
+    <!-- Actions -->
+    <div class="actions">
+        <button class="btn" onclick="window.print()">
+            Print / Save as PDF
+        </button>
+
+        <a href="/books" class="btn btn-outline">
+            Continue Shopping
+        </a>
+    </div>
+
+    <p class="footer-note">
+        DreamyRead · Books for every curious mind
+    </p>
+
+</div>
+</body>
+</html>

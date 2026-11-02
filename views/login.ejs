@@ -1,0 +1,357 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Book Haven</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --dark-red: #650d16;
+            --deep-red: #3d080e;
+            --red: #8f1d2c;
+            --cream: #fff8ed;
+            --light-cream: #f8eee2;
+            --white: #fff;
+            --text: #302326;
+            --muted: #78696b;
+            --border: #eadbd4;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--cream);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        nav {
+            background: var(--deep-red);
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            color: white;
+            font-family: 'Playfair Display', serif;
+            font-size: 27px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        nav a:last-child {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        nav a:last-child:hover {
+            color: #f1c5bc;
+        }
+
+        main {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 45px 18px;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 440px;
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 38px;
+            box-shadow: 0 15px 40px #650d1610;
+        }
+
+        .book-icon {
+            width: 65px;
+            height: 65px;
+            margin: 0 auto 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--light-cream);
+            border-radius: 50%;
+            font-size: 30px;
+        }
+
+        .eyebrow {
+            text-align: center;
+            color: var(--red);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--deep-red);
+            font-family: 'Playfair Display', serif;
+            font-size: 34px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.7;
+            margin-bottom: 28px;
+        }
+
+        .field {
+            margin-bottom: 19px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #dfcfca;
+            border-radius: 8px;
+            font: inherit;
+            font-size: 14px;
+            outline: none;
+            background: #fffdfb;
+        }
+
+        input:focus {
+            border-color: var(--red);
+            box-shadow: 0 0 0 3px #8f1d2c12;
+        }
+
+        .password-wrap {
+            position: relative;
+        }
+
+        .password-wrap input {
+            padding-right: 65px;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: transparent;
+            color: var(--dark-red);
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 15px;
+            margin-top: 5px;
+            background: var(--dark-red);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font: inherit;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .login-btn:hover {
+            background: var(--deep-red);
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 23px 0;
+            color: #a29491;
+            font-size: 12px;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: var(--border);
+        }
+
+        .bottom-text {
+            text-align: center;
+            font-size: 13px;
+            color: var(--muted);
+            line-height: 1.8;
+        }
+
+        .bottom-text a {
+            color: var(--dark-red);
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .bottom-text a:hover {
+            text-decoration: underline;
+        }
+
+        .back-home {
+            display: block;
+            text-align: center;
+            margin-top: 22px;
+            color: var(--dark-red);
+            font-size: 13px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .back-home:hover {
+            text-decoration: underline;
+        }
+
+        footer {
+            padding: 22px 15px;
+            background: var(--deep-red);
+            color: var(--light-cream);
+            text-align: center;
+            font-size: 12px;
+        }
+
+        @media (max-width: 480px) {
+            nav {
+                padding: 17px 5%;
+            }
+
+            .logo {
+                font-size: 23px;
+            }
+
+            .login-card {
+                padding: 27px 21px;
+            }
+
+            h1 {
+                font-size: 29px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <a href="/" class="logo">📚 DreamyRead</a>
+        <a href="/books">Explore Books →</a>
+    </nav>
+
+    <main>
+        <section class="login-card">
+
+
+            <p class="eyebrow">Welcome Back</p>
+            <h1>Login</h1>
+            <p class="subtitle">
+                Sign in to Book Haven and continue your reading journey.
+            </p>
+
+            <form action="/login" method="POST">
+
+                <div class="field">
+                    <label for="email">Email Address</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email"
+                        autocomplete="email"
+                        required
+                    >
+                </div>
+
+                <div class="field">
+                    <label for="password">Password</label>
+
+                    <div class="password-wrap">
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="toggle-password"
+                            id="togglePassword"
+                            aria-label="Show password"
+                        >Show</button>
+                    </div>
+                </div>
+
+                <button type="submit" class="login-btn">
+                    Login to Your Account →
+                </button>
+
+            </form>
+
+            <div class="divider">DERAMY READ </div>
+
+            <p class="bottom-text">
+                Don't have an account?
+                <a href="/register">Create Account</a>
+            </p>
+
+            <a href="/" class="back-home">← Back to Home</a>
+
+        </section>
+    </main>
+
+    <footer>
+        © <%= new Date().getFullYear() %> Book Haven. Every book opens a new world.
+    </footer>
+
+    <script>
+        const passwordInput = document.getElementById('password');
+        const toggleButton = document.getElementById('togglePassword');
+
+        toggleButton.addEventListener('click', function () {
+            const isHidden = passwordInput.type === 'password';
+
+            passwordInput.type = isHidden ? 'text' : 'password';
+            toggleButton.textContent = isHidden ? 'Hide' : 'Show';
+            toggleButton.setAttribute(
+                'aria-label',
+                isHidden ? 'Hide password' : 'Show password'
+            );
+        });
+    </script>
+
+</body>
+</html>

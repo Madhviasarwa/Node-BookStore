@@ -1,0 +1,319 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | DreamyRead</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f8eee7;
+            color: #333;
+            margin: 0;
+        }
+
+        nav {
+            background: #490b13;
+            padding: 18px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        main {
+            max-width: 900px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        section {
+            background: white;
+            padding: 28px;
+            margin-bottom: 24px;
+            border-radius: 14px;
+            box-shadow: 0 4px 15px rgba(73, 11, 19, 0.08);
+        }
+
+        .profile-title {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 25px;
+        }
+
+        .profile-avatar {
+            width: 70px;
+            height: 70px;
+            min-width: 70px;
+            border-radius: 50%;
+            background: #490b13;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            font-weight: bold;
+            border: 3px solid #d8b7b7;
+        }
+
+        h1, h2 {
+            color: #490b13;
+        }
+
+        .profile-title h1 {
+            margin: 0 0 5px;
+        }
+
+        .profile-title p {
+            margin: 0;
+            color: #777;
+            overflow-wrap: anywhere;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0 20px;
+        }
+
+        .field {
+            margin-bottom: 16px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d6c5c5;
+            border-radius: 7px;
+            font-size: 15px;
+            font-family: inherit;
+            background: #fffdfc;
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        input:focus, textarea:focus {
+            outline: 2px solid #8b424b;
+            border-color: #490b13;
+        }
+
+        button, .shop-link {
+            display: inline-block;
+            background: #490b13;
+            color: white;
+            padding: 12px 20px;
+            border: 0;
+            border-radius: 7px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 15px;
+        }
+
+        button:hover, .shop-link:hover {
+            background: #6a1721;
+        }
+
+        .order {
+            border: 1px solid #eadede;
+            background: #fffdfc;
+            padding: 18px;
+            margin-top: 16px;
+            border-radius: 10px;
+            overflow-wrap: anywhere;
+        }
+
+        .order h3 {
+            color: #490b13;
+            margin-top: 0;
+        }
+
+        .empty {
+            color: #777;
+            padding: 10px 0;
+        }
+
+        @media (max-width: 600px) {
+            main {
+                margin-top: 20px;
+                padding: 0 12px;
+            }
+
+            section {
+                padding: 20px 16px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <a href="/">📚 DreamyRead</a>
+      
+    </nav>
+
+    <main>
+        <section>
+            <div class="profile-title">
+                <div class="profile-avatar">
+                    <%= (user.fullName || 'U').trim().charAt(0).toUpperCase() %>
+                </div>
+
+                <div>
+                    <h1><%= user.fullName || 'User' %></h1>
+                  
+                </div>
+            </div>
+
+       
+
+            <form action="/profile/update" method="POST">
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="fullName">Full Name</label>
+                        <input
+                            type="text"
+                            id="fullName"
+                            name="fullName"
+                            value="<%= user.fullName || '' %>"
+                            maxlength="100"
+                            required>
+                    </div>
+
+                    <div class="field">
+                        <label for="email">Email Address</label>
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            value="<%= user.email || '' %>"
+                            required>
+                    </div>
+
+                    <div class="field">
+                        <label for="phone">Mobile Number</label>
+                        <input
+                            type="tel"
+                            id="phone"
+                            name="phone"
+                            value="<%= user.phone || '' %>"
+                            maxlength="10"
+                            pattern="[6-9][0-9]{9}"
+                            title="Enter a valid 10-digit Indian mobile number"
+                            placeholder="Enter mobile number">
+                    </div>
+
+                    <div class="field">
+                        <label for="pincode">PIN Code</label>
+                        <input
+                            type="text"
+                            id="pincode"
+                            name="pincode"
+                            value="<%= user.pincode || '' %>"
+                            maxlength="6"
+                            pattern="[0-9]{6}"
+                            title="Enter a 6-digit PIN code"
+                            placeholder="Enter PIN code">
+                    </div>
+
+                    <div class="field">
+                        <label for="city">City</label>
+                        <input
+                            type="text"
+                            id="city"
+                            name="city"
+                            value="<%= user.city || '' %>"
+                            placeholder="Enter city">
+                    </div>
+
+                    <div class="field">
+                        <label for="state">State</label>
+                        <input
+                            type="text"
+                            id="state"
+                            name="state"
+                            value="<%= user.state || '' %>"
+                            placeholder="Enter state">
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="address">Full Address</label>
+                    <textarea
+                        id="address"
+                        name="address"
+                        placeholder="House number, street, area..."><%= user.address || '' %></textarea>
+                </div>
+
+                <button type="submit">Save Changes</button>
+            </form>
+      
+            <h2>My Purchase History</h2>
+
+            <% if (orders && orders.length > 0) { %>
+                <% orders.forEach(order => { %>
+                    <div class="order">
+                        <h3>Order #<%= order.orderId %></h3>
+
+                        <p>
+                            <strong>Date:</strong>
+                            <%= order.orderDate ? new Date(order.orderDate).toLocaleDateString('en-IN') : 'N/A' %>
+                        </p>
+
+                        <p>
+                            <strong>Status:</strong>
+                            <%= order.status || 'Placed' %>
+                        </p>
+
+                        <% (order.items || []).forEach(item => { %>
+                            <p>
+                                <strong><%= item.title || 'Book' %></strong>
+                                — Quantity: <%= item.quantity || 1 %>
+                                — ₹<%= item.price || 0 %>
+                            </p>
+                        <% }) %>
+
+                        <h3>Total: ₹<%= order.total || 0 %></h3>
+                    </div>
+                <% }) %>
+            <% } else { %>
+                <p class="empty">No purchase history found yet.</p>
+                <a href="/books" class="shop-link">Explore Books</a>
+            <% } %>
+       
+            <h2>Account</h2>
+            <p>You can log out of your DreamyRead account here.</p>
+
+            <form action="/logout" method="POST">
+                <button type="submit">Logout</button>
+            </form>
+        </section>
+    </main>
+</body>
+</html>

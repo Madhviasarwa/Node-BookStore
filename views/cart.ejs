@@ -1,0 +1,509 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart | DreamyRead</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --dark-red: #650d16;
+            --deep-red: #3d080e;
+            --red: #8f1d2c;
+            --cream: #fff8ed;
+            --light-cream: #f8eee2;
+            --white: #ffffff;
+            --text: #302326;
+            --muted: #78696b;
+            --border: #eadbd4;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--cream);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        /* Navbar */
+        nav {
+            background: var(--deep-red);
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            box-shadow: 0 4px 16px #3d080e25;
+        }
+
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        nav .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 27px;
+            font-weight: 700;
+        }
+
+        nav a:hover {
+            color: #f0c6bc;
+        }
+
+        .nav-link {
+            padding: 10px 17px;
+            border: 1px solid #ffffff55;
+            border-radius: 25px;
+            font-size: 14px;
+        }
+
+        .nav-link:hover {
+            background: var(--white);
+            color: var(--dark-red);
+        }
+
+        /* Main layout */
+        .container {
+            max-width: 1150px;
+            margin: 40px auto;
+            padding: 0 22px;
+        }
+
+        .page-heading {
+            margin-bottom: 28px;
+        }
+
+        .eyebrow {
+            color: var(--red);
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 9px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            color: var(--deep-red);
+            font-size: clamp(30px, 4vw, 42px);
+        }
+
+        .subtitle {
+            color: var(--muted);
+            margin-top: 8px;
+            line-height: 1.6;
+        }
+
+        /* Cart panel */
+        .cart-box {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 30px;
+            box-shadow: 0 12px 35px #650d160c;
+        }
+
+        .cart-label {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .cart-label h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            color: var(--dark-red);
+        }
+
+        .cart-badge {
+            background: var(--light-cream);
+            color: var(--dark-red);
+            padding: 7px 13px;
+            border-radius: 25px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        /* Individual book */
+        .item {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            padding: 25px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .book-image {
+            width: 110px;
+            height: 145px;
+            padding: 8px;
+            flex-shrink: 0;
+            background: var(--light-cream);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .book-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .details {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .details h3 {
+            color: var(--deep-red);
+          
+            font-size: 21px;
+            margin-bottom: 9px;
+            overflow-wrap: anywhere;
+        }
+
+        .unit-price {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .quantity-control form {
+            display: inline-flex;
+        }
+
+        .quantity-control button {
+            width: 35px;
+            height: 35px;
+            padding: 0;
+            border: 1px solid #d8b8b6;
+            border-radius: 8px;
+            background: var(--light-cream);
+            color: var(--dark-red);
+            font-size: 22px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .quantity-control button:hover {
+            background: var(--dark-red);
+            color: var(--white);
+        }
+
+        .quantity-number {
+            min-width: 25px;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        .price {
+            color: var(--dark-red);
+            font-weight: 700;
+            margin-top: 14px;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            text-align: center;
+            padding: 13px 20px;
+            border: 1px solid var(--dark-red);
+            border-radius: 8px;
+            background: var(--dark-red);
+            color: var(--white);
+            text-decoration: none;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+
+        .btn:hover {
+            background: var(--deep-red);
+            border-color: var(--deep-red);
+            transform: translateY(-1px);
+        }
+
+        .btn-outline {
+            background: var(--white);
+            color: var(--dark-red);
+        }
+
+        .btn-outline:hover {
+            background: var(--light-cream);
+            color: var(--deep-red);
+        }
+
+        /* Total section */
+        .total-section {
+            background: var(--light-cream);
+            padding: 22px;
+            border-radius: 12px;
+            margin-top: 25px;
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            font-size: 15px;
+            color: var(--muted);
+        }
+
+        .total {
+            color: var(--deep-red);
+     
+            font-size: 29px;
+            font-weight: 700;
+            margin-top: 8px;
+            overflow-wrap: anywhere;
+        }
+
+        .total-note {
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 8px;
+        }
+
+        .actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 22px;
+        }
+
+        .checkout-btn {
+            padding: 15px 24px;
+            font-size: 15px;
+        }
+
+        /* Empty cart */
+        .empty {
+            text-align: center;
+            padding: 55px 15px;
+        }
+
+        .empty-icon {
+            width: 85px;
+            height: 85px;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--light-cream);
+            border-radius: 50%;
+            font-size: 38px;
+        }
+
+        .empty h2 {
+            color: var(--deep-red);
+         
+            margin-bottom: 10px;
+        }
+
+        .empty p {
+            color: var(--muted);
+            margin-bottom: 25px;
+            line-height: 1.7;
+        }
+
+        /* Footer */
+        footer {
+            margin-top: 55px;
+            padding: 25px 20px;
+            background: var(--deep-red);
+            color: #f8eee2;
+            text-align: center;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            nav {
+                padding: 17px 5%;
+            }
+
+            nav .logo {
+                font-size: 23px;
+            }
+
+            .container {
+                margin: 25px auto;
+                padding: 0 13px;
+            }
+
+            .cart-box {
+                padding: 18px;
+                border-radius: 13px;
+            }
+
+            .item {
+                align-items: flex-start;
+                gap: 13px;
+            }
+
+            .book-image {
+                width: 75px;
+                height: 105px;
+                padding: 5px;
+            }
+
+            .details h3 {
+                font-size: 17px;
+            }
+
+            .quantity-control {
+                gap: 9px;
+            }
+
+            .total {
+                font-size: 25px;
+            }
+
+            .actions {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .actions .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <a class="logo" href="/">📚 DreamyRead</a>
+        <a class="nav-link" href="/books">← Continue Shopping</a>
+    </nav>
+
+    <main class="container">
+        <header class="page-heading">
+            <p class="eyebrow">Your Reading Collection</p>
+            <h1>My Shopping Cart</h1>
+            <p class="subtitle">Your next favorite book is just a step away.</p>
+        </header>
+
+        <section class="cart-box">
+
+            <% if (!cart || cart.length === 0) { %>
+
+                <div class="empty">
+                    <div class="empty-icon">🛒</div>
+                    <h2>Your Cart Is Empty</h2>
+                    <p>Looks like you haven't added any books yet.<br>
+                    Explore our collection and find your next great read.</p>
+                    <a class="btn" href="/books">Explore Books →</a>
+                </div>
+
+            <% } else { %>
+
+                <div class="cart-label">
+                    <h2>Selected Books</h2>
+                    <span class="cart-badge">
+                        <%= cart.length %> item(s)
+                    </span>
+                </div>
+
+                <% cart.forEach(book => { %>
+                    <article class="item">
+
+                        <div class="book-image">
+                            <img
+                                src="<%= book.image || 'https://placehold.co/100x140?text=Book' %>"
+                                alt="<%= book.title || 'Book cover' %>">
+                        </div>
+
+                        <div class="details">
+                            <h3><%= book.title || book.name || 'Book' %></h3>
+
+                            <p class="unit-price">
+                                Price: ₹<%= Number(book.price || 0).toFixed(2) %> each
+                            </p>
+
+                            <div class="quantity-control">
+                                <form action="/cart/decrease/<%= book.id %>" method="POST">
+                                    <button type="submit" aria-label="Decrease quantity">−</button>
+                                </form>
+
+                                <span class="quantity-number">
+                                    <%= Number(book.quantity || 1) %>
+                                </span>
+
+                                <form action="/cart/increase/<%= book.id %>" method="POST">
+                                    <button type="submit" aria-label="Increase quantity">+</button>
+                                </form>
+                            </div>
+
+                            <p class="price">
+                                Subtotal: ₹<%= (
+                                    Number(book.price || 0) *
+                                    Number(book.quantity || 1)
+                                ).toFixed(2) %>
+                            </p>
+                        </div>
+                    </article>
+                <% }) %>
+
+                <div class="total-section">
+                    <div class="total-row">
+                        <span>Order Total</span>
+                        <span>DreamyRead Collection</span>
+                    </div>
+
+                    <p class="total">
+                        ₹<%= Number(total || 0).toFixed(2) %>
+                    </p>
+
+                    <p class="total-note">
+                        Your total is calculated from the items in your cart.
+                    </p>
+                </div>
+
+                <div class="actions">
+                    <a class="btn btn-outline" href="/books">
+                        ← Continue Shopping
+                    </a>
+
+                    <a class="btn checkout-btn" href="/checkout">
+                        Customer Details →
+                    </a>
+                </div>
+
+            <% } %>
+
+        </section>
+    </main>
+
+    <footer>
+        <p>© <%= new Date().getFullYear() %> DreamyRead. Every book opens a new world.</p>
+    </footer>
+</body>
+</html>

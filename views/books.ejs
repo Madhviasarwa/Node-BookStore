@@ -1,0 +1,670 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Books | DreamyRead</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #fff9f5;
+            color: #3b1018;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            background: #38050d;
+            color: white;
+            padding: 20px 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 18px;
+            box-shadow: 0 5px 18px rgba(56, 5, 13, 0.15);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 30px;
+            font-weight: 800;
+            color: #fff1e7;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: #fff1e7;
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #f0b8b8;
+        }
+
+        .cart-link {
+            border: 1px solid #e7b3b3;
+            padding: 9px 14px;
+            border-radius: 5px;
+        }
+
+        /* HERO */
+        .hero {
+            background: linear-gradient(135deg, #741328, #35050d);
+            color: white;
+            text-align: center;
+            padding: 75px 20px 85px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+        
+            position: absolute;
+            bottom: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(65px, 13vw, 150px);
+            font-weight: 800;
+            white-space: nowrap;
+            color: rgba(255, 255, 255, 0.035);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-label {
+            color: #f0c1c1;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 4px;
+            margin-bottom: 18px;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(34px, 5vw, 53px);
+            margin-bottom: 16px;
+        }
+
+        .hero p {
+            font-size: 15px;
+            color: #f4dede;
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+
+        /* SEARCH */
+        .search-box {
+            display: flex;
+            max-width: 540px;
+            margin: auto;
+            background: white;
+            border-radius: 7px;
+            padding: 5px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.16);
+        }
+
+        .search-box input {
+            flex: 1;
+            min-width: 0;
+            padding: 13px;
+            border: none;
+            outline: none;
+            border-radius: 5px;
+            font-family: inherit;
+            font-size: 14px;
+            color: #3b1018;
+        }
+
+        .search-box button {
+            background: #8b1830;
+            color: white;
+            border: none;
+            padding: 13px 23px;
+            cursor: pointer;
+            border-radius: 5px;
+            font-family: inherit;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .search-box button:hover {
+            background: #4b0714;
+        }
+
+        /* BOOK COLLECTION */
+        .container {
+            max-width: 1250px;
+            margin: auto;
+            padding: 65px 25px 80px;
+        }
+
+        .section-intro {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .section-label {
+            color: #9b2941;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 18px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .section-heading h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 31px;
+            color: #4b0714;
+        }
+
+        .section-heading select {
+            padding: 11px 14px;
+            border: 1px solid #dfc4c0;
+            border-radius: 6px;
+            background: white;
+            color: #4b0714;
+            font-family: inherit;
+            cursor: pointer;
+            outline-color: #8b1830;
+        }
+
+        /* BOOK GRID */
+        .book-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 27px;
+        }
+
+        .book-card {
+            background: #ffffff;
+            border: 1px solid #efdfda;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 22px rgba(75, 7, 20, 0.06);
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .book-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 15px 30px rgba(75, 7, 20, 0.15);
+        }
+
+        .book-cover {
+            height: 245px;
+            background: linear-gradient(135deg, #f7eae4, #ead1ca);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            border-bottom: 1px solid #efdfda;
+        }
+
+        .book-cover img {
+            height: 205px;
+            max-width: 100%;
+            object-fit: contain;
+            border-radius: 3px;
+            box-shadow: 0 8px 18px rgba(56, 5, 13, 0.18);
+            transition: transform 0.3s;
+        }
+
+        .book-card:hover .book-cover img {
+            transform: scale(1.04);
+        }
+
+        .book-info {
+            padding: 22px 20px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .category {
+            align-self: flex-start;
+            font-size: 11px;
+            background: #f6e6e2;
+            color: #80172c;
+            padding: 6px 11px;
+            border-radius: 20px;
+            margin-bottom: 13px;
+        }
+
+        .book-info h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 19px;
+            margin-bottom: 9px;
+            color: #4b0714;
+            overflow-wrap: anywhere;
+            line-height: 1.5;
+        }
+
+        .author {
+            color: #8a6c6d;
+            font-size: 13px;
+            margin-bottom: 13px;
+        }
+
+        .rating {
+            color: #a56b16;
+            font-size: 13px;
+            margin-bottom: 18px;
+        }
+
+        .book-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-top: auto;
+            padding-top: 15px;
+            border-top: 1px solid #f1e5e0;
+            flex-wrap: wrap;
+        }
+
+        .price {
+            font-size: 19px;
+            font-weight: 700;
+            color: #80172c;
+        }
+
+        .buy-form {
+            margin: 0;
+        }
+
+        .buy-btn {
+            background: #7b1027;
+            color: white;
+            border: none;
+            cursor: pointer;
+            padding: 11px 14px;
+            border-radius: 5px;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .buy-btn:hover {
+            background: #3b0710;
+        }
+
+        /* EMPTY STATE */
+        .no-results {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 35px 20px;
+            color: #79595b;
+            background: #fff;
+            border: 1px solid #efdfda;
+            border-radius: 8px;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #30050b;
+            color: #fff1e7;
+            text-align: center;
+            padding: 30px 15px;
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 25px;
+            margin-bottom: 9px;
+        }
+
+        footer p {
+            font-size: 13px;
+            color: #dfc1b7;
+            line-height: 1.8;
+        }
+
+        /* TABLET */
+        @media (max-width: 1000px) {
+            .book-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+
+            .navbar {
+                padding: 20px 5%;
+            }
+
+            .nav-links {
+                gap: 16px;
+            }
+        }
+
+        @media (max-width: 760px) {
+            .book-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 18px;
+            }
+
+            .book-info {
+                padding: 17px 14px;
+            }
+
+            .book-bottom {
+                align-items: flex-start;
+            }
+        }
+
+        /* MOBILE */
+        @media (max-width: 520px) {
+            .navbar {
+                justify-content: center;
+                padding: 20px 5%;
+            }
+
+            .logo {
+                font-size: 27px;
+            }
+
+            .nav-links {
+                justify-content: center;
+                gap: 13px;
+            }
+
+            .nav-links a {
+                font-size: 12px;
+            }
+
+            .hero {
+                padding: 55px 16px 65px;
+            }
+
+            .hero p {
+                font-size: 13px;
+            }
+
+            .search-box input {
+                padding: 11px 8px;
+                font-size: 12px;
+            }
+
+            .search-box button {
+                padding: 11px 13px;
+                font-size: 12px;
+            }
+
+            .container {
+                padding: 45px 15px 60px;
+            }
+
+            .section-heading {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .section-heading h2 {
+                font-size: 27px;
+            }
+
+            .section-heading select {
+                width: 100%;
+            }
+
+            .book-grid {
+                grid-template-columns: 1fr;
+                gap: 22px;
+            }
+
+            .book-cover {
+                height: 260px;
+            }
+
+            .book-cover img {
+                height: 220px;
+            }
+
+            .book-info {
+                padding: 22px;
+            }
+
+            .book-info h3 {
+                font-size: 21px;
+            }
+
+            .book-bottom {
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <a href="/" class="logo">📚 DreamyRead</a>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/about">About</a>
+            <a href="/books" class="active">Books</a>
+            <a href="/categories">Category</a>
+            <a href="/contact">Contact</a>
+            <a href="/cart" class="cart-link">🛒 My Cart</a>
+        </div>
+    </nav>
+
+   
+    <main class="container">
+
+        <div class="section-intro">
+            <p class="section-label">A World of Stories</p>
+        </div>
+
+        <div class="section-heading">
+            <h2>Explore Our Books</h2>
+
+            <select id="sortBooks" aria-label="Sort books">
+                <option value="default">Sort by: Default</option>
+                <option value="low">Price: Low to High</option>
+                <option value="high">Price: High to Low</option>
+                <option value="name">Name: A to Z</option>
+            </select>
+        </div>
+
+        <div class="book-grid" id="bookGrid">
+
+            <% if (books && books.length > 0) { %>
+
+                <% books.forEach((book, bookIndex) => {
+                    const bookTitle = book.title || book.name || book.bookName || 'Untitled Book';
+                    const bookAuthor = book.author || 'Unknown Author';
+                    const bookImage = book.image || book.imageUrl || book.cover || book.coverImage || 'https://placehold.co/200x280?text=Book';
+                    const bookPrice = Number(book.price) || 0;
+                    const bookCategory = book.category || 'General';
+                %>
+
+                    <article class="book-card"
+                        data-index="<%= bookIndex %>"
+                        data-name="<%= String(bookTitle).toLowerCase() %>"
+                        data-author="<%= String(bookAuthor).toLowerCase() %>"
+                        data-price="<%= bookPrice %>">
+
+                        <div class="book-cover">
+                            <img
+                                src="<%= bookImage %>"
+                                alt="<%= bookTitle %>"
+                                loading="lazy"
+                                onerror="this.onerror=null;this.src='https://placehold.co/200x280?text=Book';">
+                        </div>
+
+                        <div class="book-info">
+
+                            <span class="category"><%= bookCategory %></span>
+
+                            <h3><%= bookTitle %></h3>
+
+                            <p class="author">
+                                By <%= bookAuthor %>
+                            </p>
+
+                           
+                            <div class="book-bottom">
+
+                                <span class="price">
+                                    ₹<%= bookPrice.toFixed(2) %>
+                                </span>
+
+                                <form
+                                    class="buy-form"
+                                    action="/cart/add/<%= book._id %>"
+                                    method="POST">
+
+                                    <button type="submit" class="buy-btn">
+                                        Buy Now
+                                    </button>
+
+                                </form>
+
+                            </div>
+                        </div>
+                    </article>
+
+                <% }) %>
+
+            <% } else { %>
+
+                <p class="no-results">
+                    No books are available right now.
+                    Please check back later.
+                </p>
+
+            <% } %>
+
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-logo"> DreamyRead</div>
+
+        <p>A little world of books, imagination and discovery.</p>
+
+        <p>
+            &copy; <%= new Date().getFullYear() %>
+            DreamyRead. All Rights Reserved.
+        </p>
+    </footer>
+
+    <!-- SEARCH AND SORT -->
+    <script>
+        const searchInput = document.getElementById('searchInput');
+        const searchBtn = document.getElementById('searchBtn');
+        const sortBooks = document.getElementById('sortBooks');
+        const bookGrid = document.getElementById('bookGrid');
+
+        function updateBooks() {
+            const query = searchInput.value.toLowerCase().trim();
+
+            const cards = Array.from(
+                bookGrid.querySelectorAll('.book-card')
+            );
+
+            cards.forEach(card => {
+                const title = card.dataset.name || '';
+                const author = card.dataset.author || '';
+
+                card.style.display =
+                    (title.includes(query) || author.includes(query))
+                    ? ''
+                    : 'none';
+            });
+
+            const visibleCards = cards.filter(
+                card => card.style.display !== 'none'
+            );
+
+            if (sortBooks.value === 'low') {
+                visibleCards.sort(
+                    (a, b) => Number(a.dataset.price) - Number(b.dataset.price)
+                );
+            } else if (sortBooks.value === 'high') {
+                visibleCards.sort(
+                    (a, b) => Number(b.dataset.price) - Number(a.dataset.price)
+                );
+            } else if (sortBooks.value === 'name') {
+                visibleCards.sort((a, b) =>
+                    a.querySelector('h3').textContent.localeCompare(
+                        b.querySelector('h3').textContent
+                    )
+                );
+            } else {
+                visibleCards.sort(
+                    (a, b) => Number(a.dataset.index) - Number(b.dataset.index)
+                );
+            }
+
+            visibleCards.forEach(card => bookGrid.appendChild(card));
+
+            let message = bookGrid.querySelector(
+                '[data-search-message="true"]'
+            );
+
+            if (visibleCards.length === 0) {
+                if (!message) {
+                    message = document.createElement('p');
+                    message.className = 'no-results';
+                    message.dataset.searchMessage = 'true';
+                    message.textContent =
+                        'No books found. Try another search!';
+
+                    bookGrid.appendChild(message);
+                }
+            } else if (message) {
+                message.remove();
+            }
+        }
+
+        searchInput.addEventListener('input', updateBooks);
+        searchBtn.addEventListener('click', updateBooks);
+        sortBooks.addEventListener('change', updateBooks);
+    </script>
+
+</body>
+</html>

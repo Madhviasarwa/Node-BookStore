@@ -1,0 +1,701 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | Book Haven</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --dark-red: #650d16;
+            --deep-red: #3d080e;
+            --red: #8f1d2c;
+            --cream: #fff8ed;
+            --light-cream: #f8eee2;
+            --white: #ffffff;
+            --text: #302326;
+            --muted: #78696b;
+            --border: #eadbd4;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--cream);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        /* Navigation */
+        nav {
+            background: var(--deep-red);
+            color: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            box-shadow: 0 4px 18px #3d080e20;
+        }
+
+        nav .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 27px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 17px;
+            font-size: 13px;
+            transition: 0.25s;
+        }
+
+        nav a:hover {
+            color: #f1c5bc;
+        }
+
+        /* Page heading */
+        .page-title {
+            text-align: center;
+            padding: 42px 15px 25px;
+        }
+
+        .eyebrow {
+            color: var(--red);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .page-title h1 {
+            font-family: 'Playfair Display', serif;
+            color: var(--deep-red);
+            font-size: clamp(32px, 4vw, 43px);
+            margin-bottom: 10px;
+        }
+
+        .page-title p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        /* Main layout */
+        .container {
+            max-width: 1150px;
+            margin: 15px auto 55px;
+            padding: 0 22px;
+            display: grid;
+            grid-template-columns: minmax(0, 1.3fr) minmax(300px, 0.8fr);
+            gap: 25px;
+            align-items: start;
+        }
+
+        .card {
+            min-width: 0;
+            background: var(--white);
+            padding: 30px;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            box-shadow: 0 10px 30px #650d160b;
+        }
+
+        .card h2 {
+            font-family: 'Playfair Display', serif;
+            color: var(--dark-red);
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        .card-subtitle {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .heading-line {
+            width: 55px;
+            height: 3px;
+            background: var(--red);
+            border-radius: 5px;
+            margin: 15px 0 24px;
+        }
+
+        /* Form */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 19px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            min-width: 0;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            color: var(--text);
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        input:not([type="radio"]),
+        textarea,
+        select {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #dfcfca;
+            border-radius: 8px;
+            font: inherit;
+            font-size: 14px;
+            color: var(--text);
+            background: #fffdfb;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        input:not([type="radio"]):focus,
+        textarea:focus,
+        select:focus {
+            border-color: var(--red);
+            box-shadow: 0 0 0 3px #8f1d2c12;
+        }
+
+        input::placeholder,
+        textarea::placeholder {
+            color: #a29491;
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        /* Payment options */
+        .payment-options {
+            display: grid;
+            gap: 12px;
+            margin-top: 5px;
+        }
+
+        .payment-option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: #fffdfb;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .payment-option:hover {
+            border-color: var(--red);
+            background: var(--light-cream);
+        }
+
+        .payment-option input[type="radio"] {
+            width: 17px;
+            height: 17px;
+            accent-color: var(--dark-red);
+            flex-shrink: 0;
+        }
+
+        .payment-option span {
+            color: var(--dark-red);
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        /* Order summary */
+        .summary-card {
+            position: sticky;
+            top: 20px;
+        }
+
+        .summary-top {
+            background: var(--deep-red);
+            color: var(--white);
+            margin: -30px -30px 24px;
+            padding: 25px 30px;
+            border-radius: 15px 15px 0 0;
+        }
+
+        .summary-top h2 {
+            color: var(--white);
+            margin-bottom: 7px;
+        }
+
+        .summary-top p {
+            color: #f0d9d6;
+            font-size: 13px;
+        }
+
+        .book-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 15px;
+            padding: 17px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .book-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .book-item h3 {
+            color: var(--deep-red);
+            font-family: 'Playfair Display', serif;
+            font-size: 16px;
+            line-height: 1.5;
+            margin-bottom: 6px;
+            overflow-wrap: anywhere;
+        }
+
+        .book-item p {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .price {
+            color: var(--dark-red);
+            text-align: right;
+            white-space: nowrap;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .summary-line {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-top: 19px;
+            font-size: 14px;
+        }
+
+        .summary-line span:first-child {
+            color: var(--muted);
+        }
+
+        .summary-line span:last-child {
+            font-weight: 600;
+            text-align: right;
+        }
+
+        .free-delivery {
+            color: #376d48 !important;
+        }
+
+        .total {
+            border-top: 1px solid var(--border);
+            margin-top: 22px;
+            padding: 20px 16px;
+            background: var(--light-cream);
+            border-radius: 10px;
+            color: var(--deep-red);
+         
+            font-size: 21px;
+            font-weight: 700;
+        }
+
+        .total span {
+            color: var(--dark-red) !important;
+        }
+
+        .secure-note {
+            margin-top: 18px;
+            padding: 13px;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.7;
+            text-align: center;
+        }
+
+        /* Buttons */
+        .place-order {
+            width: 100%;
+            padding: 15px;
+            margin-top: 25px;
+            background: var(--dark-red);
+            color: white;
+            border: 1px solid var(--dark-red);
+            border-radius: 9px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+
+        .place-order:hover {
+            background: var(--deep-red);
+            transform: translateY(-1px);
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: var(--dark-red);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        .empty-cart {
+            padding: 15px 0;
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .browse-link {
+            display: inline-block;
+            margin-top: 12px;
+            color: var(--dark-red);
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--deep-red);
+            color: #f8eee2;
+            text-align: center;
+            padding: 25px 15px;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        footer span {
+            color: #e8b6ad;
+        }
+
+        /* Responsive */
+        @media (max-width: 850px) {
+            .container {
+                grid-template-columns: 1fr;
+                max-width: 700px;
+            }
+
+            .summary-card {
+                position: static;
+            }
+        }
+
+        @media (max-width: 550px) {
+            nav {
+                justify-content: center;
+                padding: 18px 12px;
+            }
+
+            nav .logo {
+                width: 100%;
+                text-align: center;
+                font-size: 25px;
+            }
+
+            nav div:last-child {
+                display: flex;
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 12px;
+            }
+
+            nav a {
+                margin: 0;
+                font-size: 12px;
+            }
+
+            .page-title {
+                padding-top: 30px;
+            }
+
+            .container {
+                padding: 0 13px;
+                gap: 18px;
+            }
+
+            .card {
+                padding: 21px;
+                border-radius: 12px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .full-width {
+                grid-column: auto;
+            }
+
+            .summary-top {
+                margin: -21px -21px 20px;
+                padding: 22px 21px;
+            }
+
+            .total {
+                font-size: 19px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">📚 Book Haven</div>
+
+        <div>
+            <a href="/">Home</a>
+            <a href="/books">Books</a>
+            <a href="/categories">Categories</a>
+            <a href="/about">About</a>
+            <a href="/contact">Contact</a>
+            <a href="/cart">Cart</a>
+        </div>
+    </nav>
+
+    <header class="page-title">
+        <p class="eyebrow">Almost Yours</p>
+        <h1>Complete Your Order</h1>
+        <p>Share your delivery details and get your favorite books delivered.</p>
+    </header>
+
+    <main class="container">
+
+        <!-- Customer Delivery Details -->
+        <section class="card">
+            <h2>Delivery Details</h2>
+            <p class="card-subtitle">
+                Please enter your details carefully to ensure a smooth delivery.
+            </p>
+            <div class="heading-line"></div>
+
+            <form action="/bill" method="POST">
+                <div class="form-grid">
+
+                    <div class="field full-width">
+                        <label for="fullName">Full Name *</label>
+                        <input
+                            type="text"
+                            id="fullName"
+                            name="fullName"
+                            placeholder="Enter your full name"
+                            autocomplete="name"
+                            required
+                        >
+                    </div>
+
+                    <div class="field">
+                        <label for="phone">Mobile Number *</label>
+                        <input
+                            type="tel"
+                            id="phone"
+                            name="phone"
+                            pattern="[6-9][0-9]{9}"
+                            maxlength="10"
+                            inputmode="numeric"
+                            placeholder="10-digit mobile number"
+                            autocomplete="tel"
+                            required
+                        >
+                    </div>
+
+                    <div class="field">
+                        <label for="email">Email Address</label>
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="you@example.com"
+                            autocomplete="email"
+                        >
+                    </div>
+
+                    <div class="field full-width">
+                        <label for="address">Full Address *</label>
+                        <textarea
+                            id="address"
+                            name="address"
+                            placeholder="House number, street, area"
+                            autocomplete="street-address"
+                            required
+                        ></textarea>
+                    </div>
+
+                    <div class="field">
+                        <label for="city">City *</label>
+                        <input
+                            type="text"
+                            id="city"
+                            name="city"
+                            placeholder="Your city"
+                            autocomplete="address-level2"
+                            required
+                        >
+                    </div>
+
+                    <div class="field">
+                        <label for="state">State *</label>
+                        <input
+                            type="text"
+                            id="state"
+                            name="state"
+                            placeholder="Your state"
+                            autocomplete="address-level1"
+                            required
+                        >
+                    </div>
+
+                    <div class="field full-width">
+                        <label for="pincode">PIN Code *</label>
+                        <input
+                            type="text"
+                            id="pincode"
+                            name="pincode"
+                            pattern="[0-9]{6}"
+                            maxlength="6"
+                            inputmode="numeric"
+                            placeholder="6-digit PIN code"
+                            autocomplete="postal-code"
+                            required
+                        >
+                    </div>
+
+                    <div class="field full-width">
+                        <label>Payment Method *</label>
+
+                        <div class="payment-options">
+                            <label class="payment-option">
+                                <input
+                                    type="radio"
+                                    name="paymentMethod"
+                                    value="COD"
+                                    required
+                                >
+                                <span>💵 Cash on Delivery (COD)</span>
+                            </label>
+
+                            <label class="payment-option">
+                                <input
+                                    type="radio"
+                                    name="paymentMethod"
+                                    value="ONLINE"
+                                    required
+                                >
+                                <span>💳 Online Payment</span>
+                            </label>
+                        </div>
+                    </div>
+
+                </div>
+
+                <button type="submit" class="place-order">
+                    Place Order &nbsp; →
+                </button>
+            </form>
+
+            <a href="/cart" class="back-link">← Back to Cart</a>
+        </section>
+
+        <!-- Order Summary -->
+        <aside class="card summary-card">
+            <div class="summary-top">
+                <h2>Order Summary</h2>
+                <p>Review your selected books before ordering.</p>
+            </div>
+
+            <% if (cart && cart.length > 0) { %>
+
+                <% cart.forEach(book => { %>
+                    <div class="book-item">
+                        <div class="book-info">
+                            <h3>
+                                <%= book.title || book.name || 'Book' %>
+                            </h3>
+
+                            <p>
+                                Quantity: <%= Number(book.quantity || 1) %>
+                            </p>
+                        </div>
+
+                        <div class="price">
+                            ₹<%= (
+                                Number(book.price || 0) *
+                                Number(book.quantity || 1)
+                            ).toFixed(2) %>
+                        </div>
+                    </div>
+                <% }); %>
+
+                <div class="summary-line">
+                    <span>Subtotal</span>
+                    <span>₹<%= Number(total || 0).toFixed(2) %></span>
+                </div>
+
+                <div class="summary-line">
+                    <span>Delivery Charges</span>
+                    <span class="free-delivery">FREE</span>
+                </div>
+
+                <div class="summary-line total">
+                    <span>Total Amount</span>
+                    <span>₹<%= Number(total || 0).toFixed(2) %></span>
+                </div>
+
+                <div class="secure-note">
+                     Thank you for choosing Book Haven.<br>
+                    Your next favorite read is waiting!
+                </div>
+
+            <% } else { %>
+
+                <div class="empty-cart">
+                    <p>Your cart is empty. Add some books before checking out.</p>
+                    <a href="/books" class="browse-link">Browse Books →</a>
+                </div>
+
+            <% } %>
+        </aside>
+
+    </main>
+
+    <footer>
+        <p>© <%= new Date().getFullYear() %> Book Haven.</p>
+        <p><span>Every book opens a new world.</span> All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

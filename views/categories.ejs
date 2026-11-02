@@ -1,0 +1,502 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Categories | DreamyRead</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --dark-red: #650d16;
+            --deep-red: #3d080e;
+            --red: #8f1d2c;
+            --cream: #fff8ed;
+            --light-cream: #f8eee2;
+            --white: #ffffff;
+            --text: #35282a;
+            --muted: #78676a;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--cream);
+            color: var(--text);
+        }
+
+        /* Navbar */
+        .navbar {
+            background: var(--deep-red);
+            color: white;
+            padding: 18px 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 18px;
+            box-shadow: 0 4px 18px rgba(61, 8, 14, 0.18);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 30px;
+            font-weight: 700;
+            color: var(--cream);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: #e6b8a2;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 27px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: #f9e9e6;
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #e6b8a2;
+        }
+
+        .nav-links a.active {
+            border-bottom: 2px solid #e6b8a2;
+            padding-bottom: 5px;
+        }
+
+        /* Hero */
+        .hero {
+            background:
+                radial-gradient(circle at 10% 10%, rgba(173, 68, 77, 0.28), transparent 35%),
+                linear-gradient(135deg, #74121d, var(--deep-red));
+            color: white;
+            text-align: center;
+            padding: 75px 20px;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            color: #f2d0c4;
+            border: 1px solid rgba(255,255,255,0.25);
+            padding: 7px 17px;
+            border-radius: 30px;
+            font-size: 11px;
+            letter-spacing: 2px;
+            margin-bottom: 18px;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 43px;
+            margin-bottom: 15px;
+        }
+
+        .hero h1 span {
+            color: #e6b8a2;
+        }
+
+        .hero p {
+            color: #f0dedd;
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        .hero-line {
+            width: 65px;
+            height: 4px;
+            background: #d9a18f;
+            border-radius: 5px;
+            margin: 22px auto 0;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 60px 25px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 38px;
+        }
+
+        .section-title .eyebrow {
+            color: var(--red);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .section-title h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            color: var(--deep-red);
+            margin-bottom: 12px;
+        }
+
+        .section-title p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        /* Category Cards */
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 25px;
+        }
+
+        .category-card {
+            background: var(--white);
+            border: 1px solid #efdfd7;
+            border-radius: 15px;
+            padding: 32px 23px;
+            text-align: center;
+            box-shadow: 0 6px 22px rgba(61, 8, 14, 0.045);
+            transition: transform 0.3s, box-shadow 0.3s,
+                        border-color 0.3s;
+        }
+
+        .category-card:hover {
+            transform: translateY(-7px);
+            border-color: #d6a49a;
+            box-shadow: 0 14px 30px rgba(101, 13, 22, 0.12);
+        }
+
+        .category-icon {
+            width: 78px;
+            height: 78px;
+            background: var(--light-cream);
+            border: 1px solid #f0ded2;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 34px;
+            margin: 0 auto 20px;
+            transition: 0.3s;
+        }
+
+        .category-card:hover .category-icon {
+            background: #f4dfd8;
+            transform: scale(1.05);
+        }
+
+        .category-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 21px;
+            margin-bottom: 12px;
+            color: var(--dark-red);
+        }
+
+        .category-card p {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.9;
+            margin-bottom: 22px;
+            min-height: 68px;
+        }
+
+        .category-card a {
+            display: inline-block;
+            background: var(--dark-red);
+            color: white;
+            text-decoration: none;
+            padding: 11px 22px;
+            border-radius: 7px;
+            font-size: 12px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .category-card a:hover {
+            background: var(--red);
+            transform: translateY(-2px);
+        }
+
+        /* Bottom Banner */
+        .banner {
+            background: linear-gradient(135deg, #f5e4d7, #fff0e7);
+            text-align: center;
+            padding: 45px 22px;
+            border: 1px solid #ecd3c7;
+            border-radius: 16px;
+            margin-top: 50px;
+        }
+
+        .banner-icon {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .banner h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 29px;
+            color: var(--dark-red);
+            margin-bottom: 12px;
+        }
+
+        .banner p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.8;
+            margin-bottom: 23px;
+        }
+
+        .banner a {
+            display: inline-block;
+            background: var(--deep-red);
+            color: white;
+            padding: 12px 27px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .banner a:hover {
+            background: var(--red);
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--deep-red);
+            color: #f2dfdc;
+            text-align: center;
+            padding: 25px 15px;
+            font-size: 12px;
+            margin-top: 20px;
+        }
+
+        footer span {
+            color: #e6b8a2;
+            font-weight: 600;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 850px) {
+            .navbar {
+                justify-content: center;
+                text-align: center;
+            }
+
+            .nav-links {
+                justify-content: center;
+                gap: 18px;
+            }
+
+            .category-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 550px) {
+            .navbar {
+                padding: 18px 15px;
+            }
+
+            .logo {
+                font-size: 27px;
+            }
+
+            .nav-links {
+                gap: 13px;
+            }
+
+            .nav-links a {
+                font-size: 12px;
+            }
+
+            .hero {
+                padding: 52px 17px;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .hero p {
+                font-size: 12px;
+            }
+
+            .container {
+                padding: 42px 16px;
+            }
+
+            .section-title h2 {
+                font-size: 26px;
+            }
+
+            .category-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .category-card {
+                padding: 28px 22px;
+            }
+
+            .category-card p {
+                min-height: auto;
+            }
+
+            .banner {
+                padding: 35px 18px;
+            }
+
+            .banner h2 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="/" class="logo">Dreamy<span>Read</span></a>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/about">About</a>
+            <a href="/books">Books</a>
+            <a href="/categories" class="active">Category</a>
+            <a href="/contact">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <span class="hero-tag">FIND YOUR NEXT FAVOURITE</span>
+        <h1>Explore Book <span>Categories</span></h1>
+        <p>
+            Discover your next favourite book from our handpicked collections.
+            <br>
+            Every reader has a story waiting to be found.
+        </p>
+        <div class="hero-line"></div>
+    </section>
+
+    <!-- Categories -->
+    <main class="container">
+
+        <div class="section-title">
+            <p class="eyebrow">OUR COLLECTION</p>
+            <h2>Browse Our Categories</h2>
+            <p>Something special for every reader.</p>
+        </div>
+
+        <div class="category-grid">
+
+            <div class="category-card">
+                <div class="category-icon">📚</div>
+                <h3>Fiction</h3>
+                <p>Explore captivating stories, imaginary worlds and unforgettable characters.</p>
+                <a href="/books?category=Fiction">Explore Books &rarr;</a>
+            </div>
+
+            <div class="category-card">
+                <div class="category-icon">🔬</div>
+                <h3>Science</h3>
+                <p>Discover scientific ideas, inventions, experiments and the wonders of nature.</p>
+                <a href="/books?category=Science">Explore Books &rarr;</a>
+            </div>
+
+            
+
+            <div class="category-card">
+                <div class="category-icon">🧠</div>
+                <h3>Self-Help</h3>
+                <p>Find inspiration for personal growth, confidence and positive habits.</p>
+                <a href="/books?category=Self-Help">Explore Books &rarr;</a>
+            </div>
+
+            <div class="category-card">
+                <div class="category-icon">🏰</div>
+                <h3>Fantasy</h3>
+                <p>Enter magical kingdoms filled with mystery, adventure and imagination.</p>
+                <a href="/books?category=Fantasy">Explore Books &rarr;</a>
+            </div>
+
+            <div class="category-card">
+                <div class="category-icon">📖</div>
+                <h3>Biography</h3>
+                <p>Read inspiring life stories of remarkable people from around the world.</p>
+                <a href="/books?category=Biography">Explore Books &rarr;</a>
+            </div>
+
+            <div class="category-card">
+                <div class="category-icon">💻</div>
+                <h3>Technology</h3>
+                <p>Learn about programming, computers, artificial intelligence and innovation.</p>
+                <a href="/books?category=Technology">Explore Books &rarr;</a>
+            </div>
+
+            <div class="category-card">
+                <div class="category-icon">🕵️</div>
+                <h3>Mystery</h3>
+                <p>Uncover hidden secrets, thrilling investigations and unexpected twists.</p>
+                <a href="/books?category=Mystery">Explore Books &rarr;</a>
+            </div>
+
+            <div class="category-card">
+                <div class="category-icon">🎓</div>
+                <h3>Education</h3>
+                <p>Find useful study guides, academic resources and learning materials.</p>
+                <a href="/books?category=Education">Explore Books &rarr;</a>
+            </div>
+
+            <div class="category-card">
+                <div class="category-icon">💖</div>
+                <h3>Romance</h3>
+                <p>Enjoy heartwarming love stories and memorable romantic adventures.</p>
+                <a href="/books?category=Romance">Explore Books &rarr;</a>
+            </div>
+
+        </div>
+
+        <!-- Discover Banner -->
+        <section class="banner">
+            <div class="banner-icon">📚</div>
+            <h2>Every Book Opens a New World!</h2>
+            <p>
+                Find a book that matches your interests
+                and start your next reading adventure today.
+            </p>
+            <a href="/books">Discover All Books &rarr;</a>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>
+            &copy; <span><%= new Date().getFullYear() %> DreamyRead.</span>
+            All Rights Reserved. Made with ❤️ for Book Lovers.
+        </p>
+    </footer>
+
+</body>
+</html>

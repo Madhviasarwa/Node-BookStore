@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | DreamyRead</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #fff8ed;
+            color: #3d080e;
+            min-height: 100vh;
+        }
+
+        .navbar {
+            width: 100%;
+            min-height: 72px;
+            padding: 15px 7%;
+            background: #3d080e;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .brand {
+            color: #ffffff;
+            text-decoration: none;
+            font-family: 'Playfair Display', serif;
+            font-size: 30px;
+            font-weight: 700;
+        }
+
+        .brand span {
+            margin-right: 8px;
+        }
+
+        .nav-link {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .nav-link:hover {
+            color: #f1d4c5;
+        }
+
+        .page-container {
+            min-height: calc(100vh - 72px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 45px 20px;
+        }
+
+        .register-card {
+            width: 100%;
+            max-width: 485px;
+            background: #ffffff;
+            padding: 40px 42px;
+            border: 1px solid #ead8d0;
+            border-radius: 20px;
+            box-shadow: 0 12px 35px rgba(61, 8, 14, 0.05);
+        }
+
+        .welcome {
+            text-align: center;
+            color: #8f1d2c;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 4px;
+            margin-bottom: 17px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 38px;
+            font-weight: 700;
+            text-align: center;
+            color: #3d080e;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 14px;
+            line-height: 1.7;
+            color: #796b69;
+            margin-bottom: 28px;
+        }
+
+        .form-group {
+            margin-bottom: 19px;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #241515;
+        }
+
+        input {
+            width: 100%;
+            height: 53px;
+            padding: 0 16px;
+            border: 1px solid #e5cec5;
+            border-radius: 10px;
+            background: #fffdfb;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 15px;
+            color: #3d080e;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        input:focus {
+            border-color: #8f1d2c;
+            box-shadow: 0 0 0 3px rgba(143, 29, 44, 0.08);
+        }
+
+        input::placeholder {
+            color: #887f7d;
+        }
+
+        .password-wrap {
+            position: relative;
+        }
+
+        .password-wrap input {
+            padding-right: 65px;
+        }
+
+        .show-password {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: transparent;
+            color: #650d16;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .submit-btn {
+            width: 100%;
+            min-height: 57px;
+            margin-top: 7px;
+            border: none;
+            border-radius: 11px;
+            background: #650d16;
+            color: #ffffff;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .submit-btn:hover {
+            background: #3d080e;
+            transform: translateY(-1px);
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin: 27px 0;
+            color: #a08b86;
+            font-size: 12px;
+            white-space: nowrap;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: #ead8d0;
+        }
+
+        .account-text {
+            text-align: center;
+            font-size: 14px;
+            color: #796b69;
+            margin-bottom: 24px;
+        }
+
+        .account-text a,
+        .back-home {
+            color: #650d16;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .account-text a:hover,
+        .back-home:hover {
+            text-decoration: underline;
+        }
+
+        .back-container {
+            text-align: center;
+        }
+
+        .back-home {
+            font-size: 14px;
+        }
+
+        .error-message {
+            background: #fff0ee;
+            border: 1px solid #efc9c5;
+            color: #8f1d2c;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        @media (max-width: 550px) {
+            .navbar {
+                padding: 15px 5%;
+            }
+
+            .brand {
+                font-size: 24px;
+            }
+
+            .nav-link {
+                font-size: 12px;
+            }
+
+            .page-container {
+                padding: 28px 15px;
+            }
+
+            .register-card {
+                padding: 32px 23px;
+            }
+
+            h1 {
+                font-size: 32px;
+            }
+
+            .welcome {
+                letter-spacing: 3px;
+                font-size: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <a href="/" class="brand">
+            <span>📚</span>DreamyRead
+        </a>
+
+        <a href="/books" class="nav-link">Explore Books →</a>
+    </nav>
+
+    <main class="page-container">
+        <section class="register-card">
+
+            <div class="welcome">JOIN OUR READING COMMUNITY</div>
+
+            <h1>Create Account</h1>
+
+            <p class="subtitle">
+                Create your account and continue your reading journey.
+            </p>
+
+            <% if (typeof error !== 'undefined' && error) { %>
+                <div class="error-message">
+                    <%= error %>
+                </div>
+            <% } %>
+
+            <form action="/register" method="POST">
+
+                <div class="form-group">
+                    <label for="fullName">Full Name</label>
+
+                    <input
+                        type="text"
+                        id="fullName"
+                        name="fullName"
+                        placeholder="Enter your full name"
+                        maxlength="100"
+                        autocomplete="name"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email"
+                        autocomplete="email"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+
+                    <div class="password-wrap">
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter your password"
+                            minlength="8"
+                            autocomplete="new-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="show-password"
+                            id="togglePassword"
+                            aria-label="Show password"
+                        >Show</button>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    Create My Account →
+                </button>
+
+            </form>
+
+            <div class="divider">DREAMY READ</div>
+
+            <p class="account-text">
+                Already have an account?
+                <a href="/login">Login</a>
+            </p>
+
+            <div class="back-container">
+                <a href="/" class="back-home">← Back to Home</a>
+            </div>
+
+        </section>
+    </main>
+
+    <script>
+        const passwordInput = document.getElementById('password');
+        const toggleButton = document.getElementById('togglePassword');
+
+        toggleButton.addEventListener('click', function () {
+            const isPassword = passwordInput.type === 'password';
+
+            passwordInput.type = isPassword ? 'text' : 'password';
+            toggleButton.textContent = isPassword ? 'Hide' : 'Show';
+            toggleButton.setAttribute(
+                'aria-label',
+                isPassword ? 'Hide password' : 'Show password'
+            );
+        });
+    </script>
+
+</body>
+</html>
