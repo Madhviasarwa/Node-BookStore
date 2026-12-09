@@ -1,4 +1,3 @@
-
 require('dotenv').config();
 
 const express = require('express');
@@ -613,8 +612,8 @@ async function startServer() {
         await mongoose.connect(process.env.MONGO_URI);
         console.log('MongoDB Connected Successfully');
 
-        app.listen(PORT, () => {
-            console.log(`Server running at http://localhost:${PORT}`);
+       app.listen(PORT, "0.0.0.0", () => {
+    console.log(`Server running on port ${PORT}`);
         });
     } catch (error) {
         console.error(
